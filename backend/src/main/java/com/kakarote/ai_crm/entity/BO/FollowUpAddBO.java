@@ -8,26 +8,25 @@ import lombok.Data;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 跟进记录新增参数
- */
 @Data
-@Schema(name = "FollowUpAddBO", description = "跟进记录新增参数")
+@Schema(name = "FollowUpAddBO", description = "Follow-up create payload")
 public class FollowUpAddBO {
 
-    @NotNull(message = "客户ID不能为空")
-    @Schema(description = "客户ID", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "Customer ID")
     private Long customerId;
 
-    @Schema(description = "联系人ID")
+    @Schema(description = "Relation ID")
+    private Long relationId;
+
+    @Schema(description = "Contact ID")
     private Long contactId;
 
-    @NotBlank(message = "类型不能为空")
-    @Schema(description = "类型: call, meeting, email, visit", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotBlank(message = "Type cannot be empty")
+    @Schema(description = "Type: call, meeting, email, visit, other", requiredMode = Schema.RequiredMode.REQUIRED)
     private String type;
 
-    @NotBlank(message = "跟进内容不能为空")
-    @Schema(description = "跟进内容", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotBlank(message = "Content cannot be empty")
+    @Schema(description = "Follow-up content", requiredMode = Schema.RequiredMode.REQUIRED)
     private String content;
 
     @Schema(description = "AI summary")
@@ -39,11 +38,11 @@ public class FollowUpAddBO {
     @Schema(description = "AI generated flag")
     private Integer aiGenerated;
 
-    @NotNull(message = "跟进时间不能为空")
-    @Schema(description = "跟进时间", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotNull(message = "Follow-up time cannot be empty")
+    @Schema(description = "Follow-up time", requiredMode = Schema.RequiredMode.REQUIRED)
     private Date followTime;
 
-    @Schema(description = "下次跟进时间")
+    @Schema(description = "Next follow-up time")
     private Date nextFollowTime;
 
     @Schema(description = "Attachments")
